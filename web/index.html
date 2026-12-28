@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>CetakLabel</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="grp"><button id="bNew" class="cmd " title="Label baharu"><svg class="i" aria-hidden="true"><use href="icons.svg#file-plus"/></svg><span>Baharu</span></button><button id="bOpen" class="cmd " title="Buka label (Ctrl+O)"><svg class="i" aria-hidden="true"><use href="icons.svg#folder-open"/></svg><span>Buka</span></button><button id="bSave" class="cmd " title="Simpan (Ctrl+S)"><svg class="i" aria-hidden="true"><use href="icons.svg#save"/></svg><span>Simpan</span></button><button id="bSaveAs" class="cmd " title="Simpan dengan nama lain"><svg class="i" aria-hidden="true"><use href="icons.svg#save-all"/></svg><span>Simpan sebagai</span></button></div>
+  <div class="grp"><button id="bUndo" class="cmd " title="Buat asal (Ctrl+Z)"><svg class="i" aria-hidden="true"><use href="icons.svg#undo-2"/></svg><span>Buat asal</span></button><button id="bRedo" class="cmd " title="Buat semula (Ctrl+Y)"><svg class="i" aria-hidden="true"><use href="icons.svg#redo-2"/></svg><span>Buat semula</span></button></div>
+  <div class="grp"><button id="bData" class="cmd " title="Cetak daripada Excel atau CSV"><svg class="i" aria-hidden="true"><use href="icons.svg#table-2"/></svg><span>Data Excel</span></button><button id="bMag" class="cmd " title="Label untuk magazin pita SMD"><svg class="i" aria-hidden="true"><use href="icons.svg#microchip"/></svg><span>Magazin SMD</span></button><button id="bComp" class="cmd " title="Label berkotak kecil untuk komponen"><svg class="i" aria-hidden="true"><use href="icons.svg#layout-grid"/></svg><span>Label komponen</span></button></div>
+  <div id="docTitle"><strong id="docName"></strong><span id="docState"></span></div>
+  <div class="seg lang" role="group" aria-label="Bahasa / Language"><button data-lang="ms" title="Bahasa Malaysia">BM</button><button data-lang="en" title="English">EN</button></div>
+  <button id="bPrint" class="primary" title="Cetak (Ctrl+P)"><svg class="i" aria-hidden="true"><use href="icons.svg#printer"/></svg><span>Cetak</span></button>
+</header>
+<main>
+  <nav aria-label="Tambah objek">
+    <button data-add="text" title="Tambah teks"><svg class="i" aria-hidden="true"><use href="icons.svg#type"/></svg><span>Teks</span></button><button data-add="barcode" title="Tambah kod bar"><svg class="i" aria-hidden="true"><use href="icons.svg#barcode"/></svg><span>Kod bar</span></button><button data-add="qr" title="Tambah kod qr"><svg class="i" aria-hidden="true"><use href="icons.svg#qr-code"/></svg><span>Kod QR</span></button><button data-add="image" title="Tambah gambar"><svg class="i" aria-hidden="true"><use href="icons.svg#image"/></svg><span>Gambar</span></button><button data-add="line" title="Tambah garisan"><svg class="i" aria-hidden="true"><use href="icons.svg#minus"/></svg><span>Garisan</span></button><button data-add="rect" title="Tambah kotak"><svg class="i" aria-hidden="true"><use href="icons.svg#square"/></svg><span>Kotak</span></button>
+    <input type="file" id="imgFile" accept="image/*" hidden>
+  </nav>
+  <div id="center">
+    <div id="arrange" role="toolbar" aria-label="Susun objek">
+      <div class="set"><button class="ib" data-act="left" title="Rapat kiri label" aria-label="Rapat kiri label"><svg class="i" aria-hidden="true"><use href="icons.svg#align-start-vertical"/></svg></button><button class="ib" data-act="hcenter" title="Tengah mendatar" aria-label="Tengah mendatar"><svg class="i" aria-hidden="true"><use href="icons.svg#align-center-vertical"/></svg></button><button class="ib" data-act="right" title="Rapat kanan label" aria-label="Rapat kanan label"><svg class="i" aria-hidden="true"><use href="icons.svg#align-end-vertical"/></svg></button><button class="ib" data-act="top" title="Rapat atas label" aria-label="Rapat atas label"><svg class="i" aria-hidden="true"><use href="icons.svg#align-start-horizontal"/></svg></button><button class="ib" data-act="vcenter" title="Tengah menegak" aria-label="Tengah menegak"><svg class="i" aria-hidden="true"><use href="icons.svg#align-center-horizontal"/></svg></button><button class="ib" data-act="bottom" title="Rapat bawah label" aria-label="Rapat bawah label"><svg class="i" aria-hidden="true"><use href="icons.svg#align-end-horizontal"/></svg></button></div>
+      <div class="set"><button class="ib" data-act="front" title="Bawa ke depan" aria-label="Bawa ke depan"><svg class="i" aria-hidden="true"><use href="icons.svg#bring-to-front"/></svg></button><button class="ib" data-act="back" title="Hantar ke belakang" aria-label="Hantar ke belakang"><svg class="i" aria-hidden="true"><use href="icons.svg#send-to-back"/></svg></button></div>
+      <div class="set"><button class="ib" data-act="copy" title="Gandakan (Ctrl+D)" aria-label="Gandakan (Ctrl+D)"><svg class="i" aria-hidden="true"><use href="icons.svg#copy"/></svg></button><button class="ib" data-act="delete" title="Padam (Delete)" aria-label="Padam (Delete)"><svg class="i" aria-hidden="true"><use href="icons.svg#trash-2"/></svg></button></div>
+      <div class="set end"><button class="ib" id="tGrid" title="Papar grid 5 mm" aria-label="Papar grid 5 mm"><svg class="i" aria-hidden="true"><use href="icons.svg#grid-3x3"/></svg></button><button class="ib" id="tSnap" title="Lekat pada tepi dan tengah objek lain" aria-label="Lekat pada tepi dan tengah objek lain"><svg class="i" aria-hidden="true"><use href="icons.svg#magnet"/></svg></button></div>
+    </div>
+    <canvas id="rulerX"></canvas><canvas id="rulerY"></canvas><div id="corner">mm</div>
+    <section id="work"><div id="stage"><canvas id="view"></canvas><div id="layer"></div></div></section>
+    <div id="hint" hidden>Label ini kosong. Pilih alat di sebelah kiri untuk menambah objek.</div>
+  </div>
+  <aside>
+    <div id="props"></div>
+    <section id="objects"><h2><svg class="i" aria-hidden="true"><use href="icons.svg#layers"/></svg>Objek</h2><div id="objList"></div></section>
+  </aside>
+</main>
+<footer>
+  <span id="warn"></span>
+  <span id="rowNav" hidden><button class="ib" id="rPrev" title="Baris sebelum" aria-label="Baris sebelum"><svg class="i" aria-hidden="true"><use href="icons.svg#chevron-left"/></svg></button><span id="rLabel"></span><button class="ib" id="rNext" title="Baris berikut" aria-label="Baris berikut"><svg class="i" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg></button></span>
+  <span id="sPos"></span><span id="sSize"></span>
+  <span id="sPrinter"><i class="dot"></i><span></span></span>
+  <span class="zoom"><button class="ib" id="zOut" title="Kecilkan paparan" aria-label="Kecilkan paparan"><svg class="i" aria-hidden="true"><use href="icons.svg#zoom-out"/></svg></button><input id="zRange" type="range" min="-100" max="100" aria-label="Zum"><button class="ib" id="zIn" title="Besarkan paparan" aria-label="Besarkan paparan"><svg class="i" aria-hidden="true"><use href="icons.svg#zoom-in"/></svg></button><button id="zFit" title="Muatkan label dalam tetingkap"></button></span>
+</footer>
+<div id="menu" role="menu" hidden></div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<script src="bwip-js-min.js"></script>
+<script src="i18n.js"></script>
+<script src="render.js"></script>
+<script src="magazine.js"></script>
+<script src="app.js"></script>
+<script src="comstock.js"></script>
+<script src="magazine-ui.js"></script>
+<script src="comp.js"></script>
+</body>
+</html>
